@@ -8,11 +8,14 @@
 #include "Component.h"
 #include "Renderer.h"
 
+class Scene;
+
 class Object {
 private:
 	std::string _name{};
 	Transform _transform{};
 	bool _dynamic{ false }; // Does the object move or is it static?
+	Scene* _scene{ nullptr };
 	std::vector<std::unique_ptr<Component>> _components{};
 public:
 	Object(const std::string& id, const Transform & transform, bool staticWorld=false);
@@ -23,6 +26,7 @@ public:
 	Transform transform() const { return _transform; }
 	std::string name() const { return _name; }
 	bool isDynamic() const { return _dynamic; }
+	void setScene(Scene* scene) { _scene = scene; }
 
 	void move(glm::vec3 ds);
 	void addYaw(float degrees);
@@ -56,7 +60,7 @@ public:
 		comp->owner = this;
 		T* raw{ comp.get() };
 		_components.push_back(std::move(comp));
-		raw->onAttach();
+		raw->onAttach(_scene);
 		return raw;
 	}
 };

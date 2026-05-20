@@ -2,6 +2,7 @@
 
 #include "Collider.h"
 #include "AABB.h"
+#include "Object.h"
 
 #include <vector>
 #include <unordered_map>
@@ -25,7 +26,7 @@ private:
 	glm::ivec3 cellCoord(glm::vec3 pos) const;
 	std::unordered_map<glm::ivec3, std::vector<Collider*>, ivec3Hash> posToColliders{};
 public:
-	void update(); // Update all the colliders. (Call once per frame)
+	void update(const std::unordered_map<std::string, Object>& objectMap); // Update all the colliders. (Call once per frame)
 	std::vector<Collider*> possibleCollisions(Collider* obj) const;
 
 	SpatialHashGrid(float cellSize);

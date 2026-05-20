@@ -1,20 +1,14 @@
 
 #include "Object.h"
-#include "Engine.h"
+#include "Scene.h"
 #include "CollisionManager.h"
 #include "RigidBody.h"
 
 Object::Object(const std::string& id, const Transform& transform, bool staticWorld) :
 	_name(id),
 	_transform(transform),
-	_staticWorld(staticWorld)
-{
-	GameContext& ctx{ Engine::get().ctx };
-	if (ctx.objectDict.find(id) != ctx.objectDict.end()) {
-		std::cout << "Overwriting existing object with id " << id << "." << '\n';
-	}
-	ctx.objectDict[id] = this;
-}
+	_dynamic(!staticWorld)
+{}
 
 void Object::addYaw(float degrees) {
 	glm::quat q{ glm::angleAxis(glm::radians(degrees), C::Vec::unitZ) };
@@ -32,10 +26,13 @@ void Object::addRoll(float degrees) {
 }
 
 void Object::move(glm::vec3 ds) {
-	GameContext& ctx{ Engine::get().ctx };
-	BVH& bvh{ Engine::get().bvh() };
-	SpatialHashGrid& shg{ Engine::get().spatialHashGrid() };
 	_transform.pos += ds;
+	if (!_scene) {
+		return;
+	}
+
+	BVH& bvh{ _scene->bvh() };
+	SpatialHashGrid& shg{ _scene->spatialHashGrid() };
 
 	const auto& ourColliders{ getAll<Collider>() };
 	RigidBody* ourRb{ get<RigidBody>() };

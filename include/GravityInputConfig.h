@@ -4,6 +4,6 @@
 
 class GravityInputConfig : public InputConfig {
 public:
-	GravityInputConfig(Object* target) : InputConfig(target) {}
-	void processInput(float dt) override;
+	GravityInputConfig(Object* target = nullptr) : InputConfig(target) {}
+	void processInput(float dt, GLFWwindow* window) override;
 };

@@ -6,7 +6,6 @@
 
 #include "PhysicsManager.h"
 #include "Scene.h"
-#include <spdlog/spdlog.h>
 
 #include <unordered_map>
 #include <optional>
@@ -31,7 +30,7 @@ public:
 
 	void setup();
 	void update();
-	void draw(const Camera& cam);
+	void draw();
 
 	GLFWwindow* window() const { return _window; }
 
@@ -61,7 +60,7 @@ public:
 		_currScene = &_sceneMap.at(name);
 	}
 
-	void addScene(const std::string& name, Scene scene);
+	void addScene(const std::string& name, const std::string& sceneJsonPath);
 
 	void addObj(Object object) {
 		_persistentObjectMap.emplace(object.name(), std::move(object));

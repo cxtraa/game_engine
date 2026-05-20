@@ -9,7 +9,7 @@ public:
 	Object* owner{ nullptr };
 	virtual void update(float deltaTime) {}
 	virtual void draw(Renderer& renderer) {}
-	virtual void onAttach(Scene& activeScene) {}
+	virtual void onAttach(Scene* activeScene) {}
 
 	virtual ~Component() = default;
 };

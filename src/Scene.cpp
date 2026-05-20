@@ -7,6 +7,8 @@
 #include "ThirdPersonCamera.h"
 #include "Collider.h"
 #include "Model.h"
+#include "DebugRenderer.h"
+#include "Renderer.h"
 
 Scene::Scene(const std::string& sceneJsonPath) {
 	std::ifstream ifstream{ sceneJsonPath };
@@ -135,11 +137,29 @@ void Scene::processObjectJson(const json& j) {
 	std::string name{ j.at("name").get<std::string>()};
 	Transform t{ parseTransformFromJSON(j, "transform") };
 	_objectMap.emplace(name, Object{ name, t });
+	Object& obj{ _objectMap.at(name) };
+	obj.setScene(this);
 	for (const json& componentJson : j.at("components")) {
-		processComponentJson(_objectMap.at(name), componentJson);
+		processComponentJson(obj, componentJson);
 	}
 }
 
-void Scene::draw() {
-	for ()
+void Scene::draw(Renderer& renderer) {
+	renderer.shaderProgram().use();
+	Camera* cam{ gameContext().cameraTarget->get<Camera>() };
+	if (cam) {
+		renderer.shaderProgram().setMat4("projection", cam->getProjMatrix());
+		renderer.shaderProgram().setMat4("view", cam->getViewMatrix());
+	}
+	for (auto& [name, obj] : _objectMap) {
+		obj.draw(renderer);
+	}
+	DebugRenderer::render(*this);
+}
+
+void Scene::update(float dt) {
+	_shg.update(_objectMap);
+	for (auto& [name, obj] : _objectMap) {
+		obj.update(dt);
+	}
 }

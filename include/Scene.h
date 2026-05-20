@@ -8,6 +8,8 @@
 #include "SpatialHashGrid.h"
 #include "GameContext.h"
 
+class Camera;
+
 class Scene {
 	using json = nlohmann::json;
 private:
@@ -35,6 +37,6 @@ public:
 	Camera& getCurrentCamera();
 	auto& objectMap() { return _objectMap; }
 
-	void draw();
+	void draw(Renderer& renderer);
 	void update(float dt);
 };

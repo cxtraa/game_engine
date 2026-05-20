@@ -1,6 +1,6 @@
 
 #include "SpatialHashGrid.h"
-#include "Engine.h"
+#include "Object.h"
 
 #include <unordered_set>
 
@@ -24,12 +24,11 @@ void SpatialHashGrid::clear() {
 	posToColliders.clear();
 }
 
-void SpatialHashGrid::update() {
+void SpatialHashGrid::update(const std::unordered_map<std::string, Object>& objectMap) {
 	clear();
-	const auto& objectDict{ Engine::get().ctx.objectDict };
-	for (auto [id, obj] : objectDict) {
-		Collider* col{ obj->get<Collider>() };
-		if (col != nullptr && !obj->isStaticWorld())
+	for (auto& [id, obj] : objectMap) {
+		Collider* col{ const_cast<Object&>(obj).get<Collider>() };
+		if (col != nullptr && obj.isDynamic())
 			add(col);
 	}
 }

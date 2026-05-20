@@ -3,28 +3,23 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/quaternion.hpp>
 #include <glm/gtx/quaternion.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <stdexcept>
 
 #include "Component.h"
 #include "consts.h"
 
 class Scene;
 
-class Camera {
+class Camera : public Component {
 protected:
 	float _nearPlane{};
 	float _farPlane{};
 	float _zoom{};
-	Object* _target{ nullptr };
 public:
-	Camera(Object* target=nullptr, float nearPlane = C::Camera::nearPlane, float farPlane = C::Camera::farPlane, float zoom = C::Camera::zoom) :
-		_nearPlane(nearPlane), _farPlane(farPlane), _zoom(zoom), _target(target)
+	Camera(float nearPlane = C::Camera::nearPlane, float farPlane = C::Camera::farPlane, float zoom = C::Camera::zoom) :
+		_nearPlane(nearPlane), _farPlane(farPlane), _zoom(zoom)
 	{}
-
-	Object& target() {
-		if (_target == nullptr)
-			throw std::logic_error("Camera: tried to get target when none is set.");
-		return *_target;
-	}
 
 	float nearPlane() const { return _nearPlane; }
 	float farPlane() const { return _farPlane; }
@@ -53,7 +48,7 @@ public:
 	}
 
 	virtual glm::mat4 getViewMatrix() const {
-		if (!_target) return glm::mat4(1.0f);
+		if (!owner) return glm::mat4(1.0f);
 		return glm::lookAt(getPos(), getPos() + getForward(), getUp());
 	}
 	
@@ -70,4 +65,6 @@ public:
 
 	virtual glm::vec3 getPos() const = 0;
 	virtual glm::quat orientation() const = 0;
+
+	void onAttach(Scene* activeScene) override;
 };

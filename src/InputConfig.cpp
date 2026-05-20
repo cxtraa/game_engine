@@ -1,8 +1,7 @@
-
 #include "InputConfig.h"
 #include "Object.h"
 #include "Camera.h"
-#include "Engine.h"
+#include <iostream>
 
 void InputConfig::mouseCallback(double x, double y) {
 	float new_x{ static_cast<float>(x) };
@@ -22,8 +21,9 @@ void InputConfig::mouseCallback(double x, double y) {
 	_mouseLastX = new_x;
 	_mouseLastY = new_y;
 
-	Object* cameraTarget{ Engine::get().ctx.cameraTarget };
-	Camera* cam{ cameraTarget->get<Camera>() };
+	if (!_target) return;
+	Camera* cam{ _target->get<Camera>() };
+	if (!cam) return;
 	cam->addYaw(-xoffset);
 	cam->addPitch(yoffset);
 }
@@ -42,5 +42,5 @@ void InputConfig::setupCallbacks(GLFWwindow* window) {
 		InputConfig* inputConfig{ static_cast<InputConfig*>(glfwGetWindowUserPointer(win)) };
 		inputConfig->scrollCallback(deltax, deltay);
 	});
-	spdlog::info("InputConfig: set mouse and scroll callbacks.");
+	std::cerr << "InputConfig: set mouse and scroll callbacks." << '\n';
 }

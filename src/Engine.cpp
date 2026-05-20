@@ -1,9 +1,9 @@
-
 #include "Engine.h"
 #include "consts.h"
 #include "Camera.h"
 #include "CollisionManager.h"
 #include "DebugRenderer.h"
+#include <iostream>
 
 void Engine::framebufferSizeCallback(GLFWwindow* window, int width, int height) {
 	glViewport(0, 0, width, height);
@@ -38,31 +38,30 @@ void Engine::setup() {
 	DebugRenderer::init();
 }
 
-void Engine::draw(const Camera& cam) {
-	renderer().shaderProgram().use();
-	renderer().shaderProgram().setMat4("projection", cam.getProjMatrix());
-	renderer().shaderProgram().setMat4("view", cam.getViewMatrix());
-	for (auto& pair : scene().objectMap()) {
-		Object* object{ pair.second };
-		object->draw(renderer());
+void Engine::draw() {
+	if (!_currScene) {
+		std::cerr << "No scene!" << '\n';
+		return;
 	}
-	DebugRenderer::render();
+	_currScene->draw(renderer());
 }
 
 void Engine::update() {
+	if (!_currScene) return;
 	float dt{ static_cast<float>(glfwGetTime() - _lastTime) };
 	dt = std::min(dt, 0.1f);
 	_lastTime = static_cast<float>(glfwGetTime());
-	_inputConfig->processInput(dt);
-	
-	physicsManager().update(dt, _currScene);
+	if (_inputConfig) {
+		_inputConfig->processInput(dt, _window);
+	}
+	physicsManager().update(dt, *_currScene);
 	_currScene->update(dt);
 }
 
-void Engine::addScene(const std::string& name, Scene scene) {
+void Engine::addScene(const std::string& name, const std::string& sceneJsonPath) {
 	if (_sceneMap.find(name) != _sceneMap.end())
-		spdlog::warn("Adding scene with name '" + name + "' which already exists.");
-	_sceneMap.emplace(name, scene);
+		std::cerr << "WARNING: Adding scene with name '" + name + "' which already exists." << '\n';
+	_sceneMap.try_emplace(name, sceneJsonPath);
 }
 
 Engine::~Engine() {

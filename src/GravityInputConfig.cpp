@@ -1,13 +1,17 @@
-
 #include "GravityInputConfig.h"
-#include "Engine.h"
 #include "Camera.h"
 #include "RigidBody.h"
+#include "Object.h"
+#include "consts.h"
+#include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
 
-void GravityInputConfig::processInput(float dt) {
-	GLFWwindow* window{ Engine::get().window()};
-	Camera* cam{ target()->get<Camera>() };
-	RigidBody* rb{ target()->get<RigidBody>() };
+void GravityInputConfig::processInput(float dt, GLFWwindow* window) {
+	if (!_target) return;
+	Camera* cam{ _target->get<Camera>() };
+	RigidBody* rb{ _target->get<RigidBody>() };
+
+	if (!cam) return;
 
 	glm::vec3 forward{ cam->getForward() };
 	forward.z = 0.0f;

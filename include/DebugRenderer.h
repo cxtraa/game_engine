@@ -3,6 +3,7 @@
 #include <vector>
 #include <optional>
 #include <glm/glm.hpp>
+#include <glad/glad.h>
 
 class ShaderProgram;
 class Scene;
