@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34607.119
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "game_engine_revamped", "game_engine_revamped.vcxproj", "{7CDF5D5F-728C-472C-9F8E-03392C9768B1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+		UnitTests|x64 = UnitTests|x64
+		UnitTests|x86 = UnitTests|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.Debug|x64.ActiveCfg = Debug|x64
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.Debug|x64.Build.0 = Debug|x64
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.Debug|x86.ActiveCfg = Debug|Win32
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.Debug|x86.Build.0 = Debug|Win32
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.Release|x64.ActiveCfg = Release|x64
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.Release|x64.Build.0 = Release|x64
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.Release|x86.ActiveCfg = Release|Win32
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.Release|x86.Build.0 = Release|Win32
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.UnitTests|x64.ActiveCfg = UnitTests|x64
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.UnitTests|x64.Build.0 = UnitTests|x64
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.UnitTests|x86.ActiveCfg = UnitTests|Win32
+		{7CDF5D5F-728C-472C-9F8E-03392C9768B1}.UnitTests|x86.Build.0 = UnitTests|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {78D42A01-D643-4C04-8E7B-02A226168A1E}
+	EndGlobalSection
+EndGlobal
